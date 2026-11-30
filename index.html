@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iris fell asleep · music</title>
+<meta name="description" content="Music by iris fell asleep">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     ✏️  EASY CUSTOMISING: change these colours to restyle everything
+     ============================================================ */
+  :root {
+    --sky-top:    #0b0a1f;   /* deep night */
+    --sky-bottom: #241a4a;   /* purple horizon */
+    --moon:       #f6e7c1;   /* warm moonlight (accent) */
+    --dream:      #b9a4ff;   /* lavender (secondary accent) */
+    --text:       #ece8ff;
+    --muted:      #a49fc4;
+    --card:       rgba(255, 255, 255, 0.05);
+    --card-border:rgba(255, 255, 255, 0.10);
+    --radius:     18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%) fixed;
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---------- starfield ---------- */
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star {
+    position: absolute; border-radius: 50%; background: #fff;
+    animation: twinkle var(--d) ease-in-out infinite; animation-delay: var(--delay);
+  }
+  @keyframes twinkle { 0%,100% { opacity: .15 } 50% { opacity: .9 } }
+
+  .moon {
+    position: fixed; top: 7vh; right: 8vw; width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffaf0, var(--moon) 60%, #d9c48f);
+    box-shadow: 0 0 60px 10px rgba(246, 231, 193, .25), 0 0 160px 40px rgba(185, 164, 255, .12);
+    z-index: 0; pointer-events: none;
+  }
+  .moon::after { /* crescent shadow */
+    content: ""; position: absolute; inset: -4px -4px auto auto; width: 92px; height: 92px; border-radius: 50%;
+    background: var(--sky-top); opacity: .85; transform: translate(-38px, 6px);
+    filter: blur(1px);
+  }
+
+  main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 22px 80px; }
+
+  /* ---------- hero ---------- */
+  header.hero { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow { color: var(--dream); letter-spacing: .25em; text-transform: uppercase; font-size: .78rem; font-weight: 600; }
+  h1 {
+    font-family: "Fraunces", serif; font-weight: 300; font-size: clamp(3rem, 10vw, 6.2rem);
+    line-height: 1; margin: .3em 0 .25em; letter-spacing: -.02em;
+  }
+  h1 em { font-style: italic; color: var(--moon); }
+  .tagline { color: var(--muted); font-size: 1.1rem; max-width: 34ch; }
+  .zzz { display: inline-block; animation: float 3.5s ease-in-out infinite; color: var(--dream); }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+    font-weight: 600; text-decoration: none; font-size: .95rem; transition: transform .2s, background .2s;
+    border: 1px solid var(--card-border); color: var(--text); background: var(--card); cursor: pointer;
+  }
+  .btn.primary { background: var(--moon); color: var(--sky-top); border-color: transparent; }
+  .btn:hover { transform: translateY(-2px); }
+
+  section { margin-top: 90px; }
+  h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.9rem; margin-bottom: 1.2rem; }
+  h2 small { font-family: "Inter", sans-serif; font-weight: 400; font-size: .9rem; color: var(--muted); margin-left: .5rem; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* ---------- player ---------- */
+  .player { padding: 22px; display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; }
+  .cover {
+    width: 150px; height: 150px; border-radius: 14px; object-fit: cover;
+    background: linear-gradient(135deg, var(--dream), var(--sky-bottom));
+    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  }
+  .now-label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; }
+  .now-title { font-family: "Fraunces", serif; font-size: 1.6rem; line-height: 1.2; margin: 4px 0 14px; }
+  .controls { display: flex; align-items: center; gap: 10px; }
+  .ctrl {
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--card-border);
+    background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center;
+    transition: background .2s;
+  }
+  .ctrl:hover { background: var(--card); }
+  .ctrl.play { width: 54px; height: 54px; background: var(--moon); color: var(--sky-top); border: none; }
+  .ctrl svg { width: 18px; height: 18px; fill: currentColor; }
+  .ctrl.play svg { width: 22px; height: 22px; }
+
+  .progress-wrap { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.15); cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--moon); }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: none; border-radius: 50%; background: var(--moon); }
+  .volume { width: 90px; flex: none !important; }
+
+  /* ---------- tracklist ---------- */
+  .tracklist { list-style: none; margin-top: 14px; padding: 8px; }
+  .track {
+    display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 12px; cursor: pointer; transition: background .2s;
+  }
+  .track:hover { background: rgba(255,255,255,.05); }
+  .track.active { background: rgba(185, 164, 255, .14); }
+  .track .num { color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
+  .track.active .num { color: var(--moon); }
+  .track .t-title { font-weight: 500; }
+  .track .t-meta { color: var(--muted); font-size: .82rem; }
+  .track .t-dur { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+  /* ---------- about + links ---------- */
+  .about { padding: 26px; color: #d6d1f0; font-size: 1.02rem; }
+  .about p + p { margin-top: .9em; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .link-card { padding: 18px; text-decoration: none; color: var(--text); transition: transform .2s, border-color .2s; }
+  .link-card:hover { transform: translateY(-3px); border-color: var(--dream); }
+  .link-card b { display: block; font-size: 1.05rem; }
+  .link-card span { color: var(--muted); font-size: .85rem; }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 90px; }
+
+  @media (max-width: 600px) {
+    .player { grid-template-columns: 1fr; text-align: center; }
+    .cover { margin: 0 auto; }
+    .controls { justify-content: center; }
+    .moon { width: 70px; height: 70px; }
+    .moon::after { width: 58px; height: 58px; transform: translate(-24px, 4px); }
+    .volume { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .star, .zzz { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
+
+<main>
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <p class="eyebrow">music · sounds · late-night things</p>
+    <h1>iris fell <em>asleep</em></h1>
+    <p class="tagline">songs made somewhere between awake and dreaming <span class="zzz">z z z</span></p>
+    <div class="cta-row">
+      <button class="btn primary" id="heroPlay">▶ play latest</button>
+      <a class="btn" href="#listen">all tracks</a>
+      <a class="btn" href="#links">find me elsewhere</a>
+    </div>
+  </header>
+
+  <!-- ===================== PLAYER ===================== -->
+  <section id="listen">
+    <h2>listen <small id="trackCount"></small></h2>
+
+    <div class="card player">
+      <img class="cover" id="cover" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+      <div>
+        <div class="now-label">now playing</div>
+        <div class="now-title" id="nowTitle">—</div>
+        <div class="controls">
+          <button class="ctrl" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+          <button class="ctrl play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+          <button class="ctrl" id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
+          <input type="range" class="volume" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+        </div>
+        <div class="progress-wrap">
+          <span id="cur">0:00</span>
+          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+          <span id="dur">0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="card tracklist" id="tracklist"></ul>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <h2>about</h2>
+    <div class="card about">
+      <p>✏️ Write a little about yourself here: what you make, how you make it, what it sounds like.</p>
+      <p>Keep it short and sleepy. Two or three sentences is plenty ☾</p>
+    </div>
+  </section>
+
+  <!-- ===================== LINKS ===================== -->
+  <section id="links">
+    <h2>elsewhere</h2>
+    <div class="links">
+      <!-- ✏️ Replace the # with your real profile links, delete any you don't use -->
+      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>SoundCloud</b><span>latest uploads</span></a>
+      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>Audiomack</b><span>full catalogue</span></a>
+      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>Bandcamp</b><span>support / download</span></a>
+      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>YouTube</b><span>visualizers</span></a>
+    </div>
+  </section>
+
+  <footer>
+    made while sleep deprived ☾ · <span id="year"></span>
+  </footer>
+</main>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+/* ============================================================
+   ✏️  YOUR TRACKS: edit this list, newest first.
+   - src:   link to an .mp3/.ogg/.opus file (Cloudflare R2, GitHub, archive.org…)
+   - cover: link to a square image (leave "" for the default gradient)
+   - meta:  a little note shown under the title
+   ============================================================ */
+const TRACKS = [
+  { title: "placeholder track one",   meta: "single · 2026",   src: "", cover: "" },
+  { title: "placeholder track two",   meta: "demo",            src: "", cover: "" },
+  { title: "placeholder track three", meta: "late night loop", src: "", cover: "" },
+];
+
+/* ---------- starfield ---------- */
+(() => {
+  const box = document.getElementById("stars");
+  const count = Math.min(140, Math.floor(innerWidth * innerHeight / 9000));
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("div");
+    const size = Math.random() < .9 ? Math.random() * 1.6 + .6 : Math.random() * 2 + 2;
+    s.className = "star";
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:${(Math.random()*5).toFixed(1)}s`;
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- player ---------- */
+const $ = id => document.getElementById(id);
+const audio = $("audio"), list = $("tracklist");
+const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+const fmt = t => isFinite(t) ? `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}` : "0:00";
+let current = 0;
+
+$("trackCount").textContent = `${TRACKS.length} track${TRACKS.length === 1 ? "" : "s"}`;
+$("year").textContent = new Date().getFullYear();
+
+TRACKS.forEach((t, i) => {
+  const li = document.createElement("li");
+  li.className = "track";
+  li.innerHTML = `<span class="num">${String(i+1).padStart(2,"0")}</span>
+    <div><div class="t-title"></div><div class="t-meta"></div></div>
+    <span class="t-dur">–</span>`;
+  li.querySelector(".t-title").textContent = t.title;
+  li.querySelector(".t-meta").textContent = t.meta || "";
+  li.onclick = () => { load(i); playNow(); };
+  list.appendChild(li);
+  // fetch each track's length for the list
+  if (t.src) { const a = new Audio(); a.preload = "metadata"; a.src = t.src;
+    a.onloadedmetadata = () => li.querySelector(".t-dur").textContent = fmt(a.duration); }
+});
+
+function load(i) {
+  current = (i + TRACKS.length) % TRACKS.length;
+  const t = TRACKS[current];
+  audio.src = t.src || "";
+  $("nowTitle").textContent = t.title;
+  const cover = $("cover");
+  if (t.cover) { cover.src = t.cover; cover.alt = `Cover art for ${t.title}`; }
+  else { cover.src = "data:image/gif;base64,R0lGODlhAQABAAAAACw="; cover.alt = ""; }
+  [...list.children].forEach((li, j) => li.classList.toggle("active", j === current));
+  $("seek").value = 0; $("cur").textContent = "0:00"; $("dur").textContent = "0:00";
+}
+function playNow() {
+  if (!TRACKS[current].src) { $("nowTitle").textContent = TRACKS[current].title + " (no audio yet ☾)"; return; }
+  audio.play().catch(() => {});
+}
+function setIcon(playing) {
+  $("playIcon").innerHTML = playing ? PAUSE : PLAY;
+  $("play").setAttribute("aria-label", playing ? "Pause" : "Play");
+}
+
+$("play").onclick = () => audio.paused ? playNow() : audio.pause();
+$("heroPlay").onclick = () => { load(0); playNow(); $("listen").scrollIntoView({ behavior: "smooth" }); };
+$("prev").onclick = () => { if (audio.currentTime > 3) audio.currentTime = 0; else { load(current - 1); playNow(); } };
+$("next").onclick = () => { load(current + 1); playNow(); };
+$("volume").oninput = e => audio.volume = e.target.value;
+$("seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+
+audio.onplay = () => setIcon(true);
+audio.onpause = () => setIcon(false);
+audio.onloadedmetadata = () => $("dur").textContent = fmt(audio.duration);
+audio.ontimeupdate = () => {
+  $("cur").textContent = fmt(audio.currentTime);
+  if (audio.duration) $("seek").value = audio.currentTime / audio.duration * 100;
+};
+audio.onended = () => { if (current < TRACKS.length - 1) { load(current + 1); playNow(); } else setIcon(false); };
+audio.volume = 0.8;
+
+load(0);
+</script>
+</body>
+</html>
