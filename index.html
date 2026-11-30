@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iris fell asleep · music</title>
-<meta name="description" content="Music by iris fell asleep">
+<meta name="description" content="Music by iris fell asleep: hikikomori, アヤメ.rom, sleep_deprivedEP, ST★R and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,10 +29,16 @@
   body {
     font-family: "Inter", system-ui, sans-serif;
     color: var(--text);
-    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%) fixed;
+    background: var(--sky-bottom);
     min-height: 100vh;
     line-height: 1.6;
     overflow-x: hidden;
+  }
+
+  html { background: var(--sky-bottom); }
+  body::before { /* sky gradient that stays put while scrolling (works on phones too) */
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
   }
 
   /* ---------- starfield ---------- */
@@ -49,10 +55,9 @@
     box-shadow: 0 0 60px 10px rgba(246, 231, 193, .25), 0 0 160px 40px rgba(185, 164, 255, .12);
     z-index: 0; pointer-events: none;
   }
-  .moon::after { /* crescent shadow */
-    content: ""; position: absolute; inset: -4px -4px auto auto; width: 92px; height: 92px; border-radius: 50%;
-    background: var(--sky-top); opacity: .85; transform: translate(-38px, 6px);
-    filter: blur(1px);
+  .moon { /* carve the crescent so it works on any sky colour */
+    -webkit-mask: radial-gradient(circle at 18% 38%, transparent 44%, #000 45.5%);
+            mask: radial-gradient(circle at 18% 38%, transparent 44%, #000 45.5%);
   }
 
   main { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 22px 80px; }
@@ -87,45 +92,25 @@
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
 
-  /* ---------- player ---------- */
-  .player { padding: 22px; display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; }
-  .cover {
-    width: 150px; height: 150px; border-radius: 14px; object-fit: cover;
-    background: linear-gradient(135deg, var(--dream), var(--sky-bottom));
-    box-shadow: 0 10px 40px rgba(0,0,0,.4);
-  }
-  .now-label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; }
-  .now-title { font-family: "Fraunces", serif; font-size: 1.6rem; line-height: 1.2; margin: 4px 0 14px; }
-  .controls { display: flex; align-items: center; gap: 10px; }
-  .ctrl {
-    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--card-border);
-    background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center;
-    transition: background .2s;
-  }
-  .ctrl:hover { background: var(--card); }
-  .ctrl.play { width: 54px; height: 54px; background: var(--moon); color: var(--sky-top); border: none; }
-  .ctrl svg { width: 18px; height: 18px; fill: currentColor; }
-  .ctrl.play svg { width: 22px; height: 22px; }
+  /* ---------- embedded player ---------- */
+  .player-embed { padding: 14px; overflow: hidden; }
+  .player-embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
 
-  .progress-wrap { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.15); cursor: pointer; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--moon); }
-  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: none; border-radius: 50%; background: var(--moon); }
-  .volume { width: 90px; flex: none !important; }
-
-  /* ---------- tracklist ---------- */
-  .tracklist { list-style: none; margin-top: 14px; padding: 8px; }
-  .track {
-    display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px;
-    padding: 12px 14px; border-radius: 12px; cursor: pointer; transition: background .2s;
+  /* ---------- release grid ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .release {
+    padding: 12px; cursor: pointer; text-align: left; color: var(--text); font: inherit;
+    transition: transform .2s, border-color .2s;
   }
-  .track:hover { background: rgba(255,255,255,.05); }
-  .track.active { background: rgba(185, 164, 255, .14); }
-  .track .num { color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
-  .track.active .num { color: var(--moon); }
-  .track .t-title { font-weight: 500; }
-  .track .t-meta { color: var(--muted); font-size: .82rem; }
-  .track .t-dur { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .release:hover, .release:focus-visible { transform: translateY(-4px); border-color: var(--dream); outline: none; }
+  .release.active { border-color: var(--moon); box-shadow: 0 0 30px rgba(246,231,193,.15); }
+  .release img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; background: var(--sky-bottom); }
+  .release .r-title { font-weight: 600; margin-top: 10px; line-height: 1.3; }
+  .release .r-meta { color: var(--muted); font-size: .82rem; }
+  .release .r-new { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--moon); color: var(--sky-top); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+
+  .about .quote { font-family: "Fraunces", serif; font-style: italic; font-size: 1.4rem; color: var(--moon); }
 
   /* ---------- about + links ---------- */
   .about { padding: 26px; color: #d6d1f0; font-size: 1.02rem; }
@@ -139,12 +124,8 @@
   footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 90px; }
 
   @media (max-width: 600px) {
-    .player { grid-template-columns: 1fr; text-align: center; }
-    .cover { margin: 0 auto; }
-    .controls { justify-content: center; }
     .moon { width: 70px; height: 70px; }
-    .moon::after { width: 58px; height: 58px; transform: translate(-24px, 4px); }
-    .volume { display: none; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .star, .zzz { animation: none; }
@@ -161,46 +142,32 @@
   <header class="hero">
     <p class="eyebrow">music · sounds · late-night things</p>
     <h1>iris fell <em>asleep</em></h1>
-    <p class="tagline">songs made somewhere between awake and dreaming <span class="zzz">z z z</span></p>
+    <p class="tagline">archived music from an iris <span class="zzz">z z z</span></p>
     <div class="cta-row">
       <button class="btn primary" id="heroPlay">▶ play latest</button>
-      <a class="btn" href="#listen">all tracks</a>
+      <a class="btn" href="#releases">all releases</a>
       <a class="btn" href="#links">find me elsewhere</a>
     </div>
   </header>
 
   <!-- ===================== PLAYER ===================== -->
   <section id="listen">
-    <h2>listen <small id="trackCount"></small></h2>
+    <h2>listening to <small id="nowTitle">—</small></h2>
+    <div class="card player-embed" id="playerBox"></div>
+  </section>
 
-    <div class="card player">
-      <img class="cover" id="cover" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
-      <div>
-        <div class="now-label">now playing</div>
-        <div class="now-title" id="nowTitle">—</div>
-        <div class="controls">
-          <button class="ctrl" id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
-          <button class="ctrl play" id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
-          <button class="ctrl" id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
-          <input type="range" class="volume" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
-        </div>
-        <div class="progress-wrap">
-          <span id="cur">0:00</span>
-          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
-          <span id="dur">0:00</span>
-        </div>
-      </div>
-    </div>
-
-    <ul class="card tracklist" id="tracklist"></ul>
+  <!-- ===================== RELEASES ===================== -->
+  <section id="releases">
+    <h2>releases <small id="releaseCount"></small></h2>
+    <div class="grid" id="grid"></div>
   </section>
 
   <!-- ===================== ABOUT ===================== -->
   <section id="about">
     <h2>about</h2>
     <div class="card about">
-      <p>✏️ Write a little about yourself here: what you make, how you make it, what it sounds like.</p>
-      <p>Keep it short and sleepy. Two or three sentences is plenty ☾</p>
+      <p class="quote">“time passing makes me sad”</p>
+      <p>✏️ Write a little about yourself here: what you make, how you make it, what it sounds like. Two or three sentences is plenty ☾</p>
     </div>
   </section>
 
@@ -208,11 +175,11 @@
   <section id="links">
     <h2>elsewhere</h2>
     <div class="links">
-      <!-- ✏️ Replace the # with your real profile links, delete any you don't use -->
-      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>SoundCloud</b><span>latest uploads</span></a>
-      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>Audiomack</b><span>full catalogue</span></a>
-      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>Bandcamp</b><span>support / download</span></a>
-      <a class="card link-card" href="#" target="_blank" rel="noopener"><b>YouTube</b><span>visualizers</span></a>
+      <a class="card link-card" href="https://irisarchived.bandcamp.com/music" target="_blank" rel="noopener"><b>Bandcamp</b><span>archived music from an iris</span></a>
+      <a class="card link-card" href="https://soundcloud.com/irisfellasleep-archive" target="_blank" rel="noopener"><b>SoundCloud</b><span>irisfellasleep archive</span></a>
+      <a class="card link-card" href="https://soundcloud.com/pediluves" target="_blank" rel="noopener"><b>SoundCloud</b><span>pediluves</span></a>
+      <a class="card link-card" href="https://soundcloud.com/e-le-rappeur" target="_blank" rel="noopener"><b>SoundCloud</b><span>e le rappeur</span></a>
+      <a class="card link-card" href="https://www.youtube.com/@Pediluves" target="_blank" rel="noopener"><b>YouTube</b><span>FURIEUX &amp; SAUTEUR</span></a>
     </div>
   </section>
 
@@ -221,20 +188,27 @@
   </footer>
 </main>
 
-<audio id="audio" preload="metadata"></audio>
-
 <script>
 /* ============================================================
-   ✏️  YOUR TRACKS: edit this list, newest first.
-   - src:   link to an .mp3/.ogg/.opus file (Cloudflare R2, GitHub, archive.org…)
-   - cover: link to a square image (leave "" for the default gradient)
-   - meta:  a little note shown under the title
+   ✏️  YOUR RELEASES: newest first.
+   id = the number from Bandcamp's "Share / Embed" code (album=… or track=…)
    ============================================================ */
-const TRACKS = [
-  { title: "placeholder track one",   meta: "single · 2026",   src: "", cover: "" },
-  { title: "placeholder track two",   meta: "demo",            src: "", cover: "" },
-  { title: "placeholder track three", meta: "late night loop", src: "", cover: "" },
+const RELEASES = [
+  { title: "ST★R [single ver.]", type: "track", id: "505569068",  tracks: 1, date: "Nov 2024",
+    url: "https://irisarchived.bandcamp.com/track/st-r-single-ver", cover: "https://f4.bcbits.com/img/a2830151373_5.jpg" },
+  { title: "ST★R [DEMOS]",       type: "album", id: "643476660",  tracks: 2, date: "Nov 2024",
+    url: "https://irisarchived.bandcamp.com/album/st-r-demos",      cover: "https://f4.bcbits.com/img/a1523843877_5.jpg" },
+  { title: "hikikomori",         type: "album", id: "1213518399", tracks: 7, date: "May 2024",
+    url: "https://irisarchived.bandcamp.com/album/hikikomori",      cover: "https://f4.bcbits.com/img/a0927130096_5.jpg" },
+  { title: "アヤメ.rom",          type: "album", id: "3554420751", tracks: 4, date: "Jan 2024",
+    url: "https://irisarchived.bandcamp.com/album/rom",             cover: "https://f4.bcbits.com/img/a2201668368_5.jpg" },
+  { title: "> sleep_deprivedEP", type: "album", id: "1263549647", tracks: 5, date: "Dec 2023",
+    url: "https://irisarchived.bandcamp.com/album/sleep-deprivedep",cover: "https://f4.bcbits.com/img/a2094388362_5.jpg" },
 ];
+
+/* Bandcamp player colours (hex without #) */
+const PLAYER_BG = "1a1438";
+const PLAYER_LINK = "f6e7c1";
 
 /* ---------- starfield ---------- */
 (() => {
@@ -249,69 +223,51 @@ const TRACKS = [
   }
 })();
 
-/* ---------- player ---------- */
+/* ---------- releases ---------- */
 const $ = id => document.getElementById(id);
-const audio = $("audio"), list = $("tracklist");
-const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
-const fmt = t => isFinite(t) ? `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}` : "0:00";
-let current = 0;
+const grid = $("grid"), box = $("playerBox");
+let currentIndex = -1;
 
-$("trackCount").textContent = `${TRACKS.length} track${TRACKS.length === 1 ? "" : "s"}`;
+$("releaseCount").textContent = `${RELEASES.length} release${RELEASES.length === 1 ? "" : "s"}`;
 $("year").textContent = new Date().getFullYear();
 
-TRACKS.forEach((t, i) => {
-  const li = document.createElement("li");
-  li.className = "track";
-  li.innerHTML = `<span class="num">${String(i+1).padStart(2,"0")}</span>
-    <div><div class="t-title"></div><div class="t-meta"></div></div>
-    <span class="t-dur">–</span>`;
-  li.querySelector(".t-title").textContent = t.title;
-  li.querySelector(".t-meta").textContent = t.meta || "";
-  li.onclick = () => { load(i); playNow(); };
-  list.appendChild(li);
-  // fetch each track's length for the list
-  if (t.src) { const a = new Audio(); a.preload = "metadata"; a.src = t.src;
-    a.onloadedmetadata = () => li.querySelector(".t-dur").textContent = fmt(a.duration); }
+function embedUrl(r) {
+  const kind = r.type === "track" ? "track" : "album";
+  return `https://bandcamp.com/EmbeddedPlayer/${kind}=${r.id}/size=large/bgcol=${PLAYER_BG}/linkcol=${PLAYER_LINK}/` +
+         (kind === "album" ? "tracklist=true/artwork=small/" : "tracklist=false/artwork=small/") + "transparent=true/";
+}
+function embedHeight(r) { return r.type === "track" ? 120 : 150 + 34 * r.tracks; }
+
+function show(i, scroll) {
+  currentIndex = i;
+  const r = RELEASES[i];
+  $("nowTitle").textContent = r.title;
+  box.innerHTML = "";
+  const f = document.createElement("iframe");
+  f.src = embedUrl(r);
+  f.height = embedHeight(r);
+  f.title = `${r.title} on Bandcamp`;
+  f.setAttribute("seamless", "");
+  f.loading = "lazy";
+  box.appendChild(f);
+  [...grid.children].forEach((c, j) => c.classList.toggle("active", j === i));
+  if (scroll) $("listen").scrollIntoView({ behavior: "smooth" });
+}
+
+RELEASES.forEach((r, i) => {
+  const b = document.createElement("button");
+  b.className = "card release";
+  b.innerHTML = `<img alt="" loading="lazy"><div class="r-title"></div><div class="r-meta"></div>`;
+  const img = b.querySelector("img"); img.src = r.cover; img.alt = `Cover art for ${r.title}`;
+  b.querySelector(".r-title").textContent = r.title;
+  if (i === 0) b.querySelector(".r-title").insertAdjacentHTML("beforeend", '<span class="r-new">latest</span>');
+  b.querySelector(".r-meta").textContent = `${r.type === "track" ? "single" : r.tracks + " tracks"} · ${r.date}`;
+  b.onclick = () => show(i, true);
+  grid.appendChild(b);
 });
 
-function load(i) {
-  current = (i + TRACKS.length) % TRACKS.length;
-  const t = TRACKS[current];
-  audio.src = t.src || "";
-  $("nowTitle").textContent = t.title;
-  const cover = $("cover");
-  if (t.cover) { cover.src = t.cover; cover.alt = `Cover art for ${t.title}`; }
-  else { cover.src = "data:image/gif;base64,R0lGODlhAQABAAAAACw="; cover.alt = ""; }
-  [...list.children].forEach((li, j) => li.classList.toggle("active", j === current));
-  $("seek").value = 0; $("cur").textContent = "0:00"; $("dur").textContent = "0:00";
-}
-function playNow() {
-  if (!TRACKS[current].src) { $("nowTitle").textContent = TRACKS[current].title + " (no audio yet ☾)"; return; }
-  audio.play().catch(() => {});
-}
-function setIcon(playing) {
-  $("playIcon").innerHTML = playing ? PAUSE : PLAY;
-  $("play").setAttribute("aria-label", playing ? "Pause" : "Play");
-}
-
-$("play").onclick = () => audio.paused ? playNow() : audio.pause();
-$("heroPlay").onclick = () => { load(0); playNow(); $("listen").scrollIntoView({ behavior: "smooth" }); };
-$("prev").onclick = () => { if (audio.currentTime > 3) audio.currentTime = 0; else { load(current - 1); playNow(); } };
-$("next").onclick = () => { load(current + 1); playNow(); };
-$("volume").oninput = e => audio.volume = e.target.value;
-$("seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
-
-audio.onplay = () => setIcon(true);
-audio.onpause = () => setIcon(false);
-audio.onloadedmetadata = () => $("dur").textContent = fmt(audio.duration);
-audio.ontimeupdate = () => {
-  $("cur").textContent = fmt(audio.currentTime);
-  if (audio.duration) $("seek").value = audio.currentTime / audio.duration * 100;
-};
-audio.onended = () => { if (current < TRACKS.length - 1) { load(current + 1); playNow(); } else setIcon(false); };
-audio.volume = 0.8;
-
-load(0);
+$("heroPlay").onclick = () => show(0, true);
+show(0, false);
 </script>
 </body>
 </html>
